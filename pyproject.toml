@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "report-gis"
+version = "0.1.0"
+description = "Maintainable reporting library for FME PythonCaller based report generation"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "GKB Realisatie" }]
+dependencies = [
+  "Jinja2>=3.1",
+  "docxtpl>=0.16",
+  "python-docx>=0.8.11",
+  "Pillow>=10.0",
+  "dxpdf>=0.0.17"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.7"
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
