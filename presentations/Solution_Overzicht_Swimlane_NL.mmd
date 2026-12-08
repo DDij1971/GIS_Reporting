@@ -1,0 +1,35 @@
+flowchart LR
+    %% Swimlane-achtige opzet met subgraphs per domein
+    subgraph L1[Business]
+        A[Rapportbehoefte\nTemplate + context verwacht]
+    end
+
+    subgraph L2[FME]
+        B[FME Workspace\nFeaturedata + attributen]
+        C[PythonCaller\nReport_GIS.py]
+    end
+
+    subgraph L3[Python Reporting Library]
+        D[fme_adapter\nInput/output mapping]
+        E[renderer\nJinja render pipeline]
+        F[filters.py]
+        G[images.py]
+        H[output_paths.py]
+        I[conversion.py\nDOCX naar PDF]
+    end
+
+    subgraph L4[Output]
+        J[DOCX output]
+        K[PDF output]
+        L[Resultaat op feature\nstatus + paden + foutinfo]
+    end
+
+    A --> B --> C --> D --> E --> J --> I --> K --> L
+    D --> F
+    E --> G
+    E --> H
+
+    style L1 fill:#f5fbff,stroke:#8fb7d8,stroke-width:2px
+    style L2 fill:#f2fbf4,stroke:#91c09b,stroke-width:2px
+    style L3 fill:#fff8ee,stroke:#d4a866,stroke-width:2px
+    style L4 fill:#f5f2ff,stroke:#9b8ad7,stroke-width:2px

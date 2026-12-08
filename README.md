@@ -3,6 +3,12 @@
 Report GIS is a maintainable Python reporting library used from an FME PythonCaller.
 It renders DOCX reports from Jinja-enabled templates and converts each report to PDF per feature.
 
+## Python compatibility
+
+- Supported interpreter range: Python >=3.10
+- Validated with Python 3.13.16
+- Primary Windows virtual environment: .venv
+
 ## Why this structure
 
 The FME entry file is intentionally thin.

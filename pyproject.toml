@@ -9,6 +9,13 @@ description = "Maintainable reporting library for FME PythonCaller based report 
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "GKB Realisatie" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13"
+]
 dependencies = [
   "Jinja2>=3.1",
   "docxtpl>=0.16",
@@ -20,7 +27,8 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
   "pytest>=8.0",
-  "ruff>=0.7"
+  "ruff>=0.7",
+  "python-pptx>=1.0"
 ]
 
 [tool.setuptools]

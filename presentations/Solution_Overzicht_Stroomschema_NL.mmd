@@ -1,0 +1,25 @@
+flowchart LR
+    A[FME Workspace\nFeatures plus attributen] --> B[Report_GIS.py\nPythonCaller wrapper]
+    B --> C[fme_adapter\nFeatureProcessor]
+    C --> D[renderer\nRender pipeline]
+    D --> E[DOCX\ndocxtpl output]
+    E --> F[conversion.py\nDOCX naar PDF]
+    F --> G[Resultaat naar feature\nrender_status, docx_path, pdf_path, render_error_*]
+
+    C --> H[filters.py\nTemplatefilters]
+    D --> I[images.py\nAfbeelding rotatie]
+    D --> J[output_paths.py\nPad resolutie]
+
+    K[Invoercontract\ntemplate_file, output_file, context, staticMap.*] --> C
+
+    style A fill:#dfeafe,stroke:#6f95ce,stroke-width:2px,color:#1f2c40
+    style B fill:#e6f4e8,stroke:#6c9d72,stroke-width:2px,color:#1f2c40
+    style C fill:#fff0d6,stroke:#c99638,stroke-width:2px,color:#1f2c40
+    style D fill:#f9e3eb,stroke:#b06786,stroke-width:2px,color:#1f2c40
+    style E fill:#ece8ff,stroke:#7f75cf,stroke-width:2px,color:#1f2c40
+    style F fill:#f8f2e6,stroke:#b99757,stroke-width:2px,color:#1f2c40
+    style G fill:#def0e3,stroke:#5f9e72,stroke-width:2px,color:#1f2c40
+    style H fill:#f8f2e6,stroke:#b99757,stroke-width:2px,color:#1f2c40
+    style I fill:#f8f2e6,stroke:#b99757,stroke-width:2px,color:#1f2c40
+    style J fill:#f8f2e6,stroke:#b99757,stroke-width:2px,color:#1f2c40
+    style K fill:#dcf2ef,stroke:#3f9f95,stroke-width:2px,color:#1f2c40
