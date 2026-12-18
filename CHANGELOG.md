@@ -19,3 +19,6 @@ Versioning follows Semantic Versioning.
 ### Changed
 - Standardized feature output attributes through a stable render result contract.
 - Improved local development compatibility by isolating runtime-specific FME imports.
+
+## [0.1.1] - 2026-12-18
+- parse_string function added to parse string with placeholders.
