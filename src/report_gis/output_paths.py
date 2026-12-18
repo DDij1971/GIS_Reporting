@@ -29,8 +29,11 @@ def sanitize_windows_output_filename(path_value: str) -> str:
     return str(parsed.with_name(cleaned_filename))
 
 
-def parse_output_file(output_file: str, context: Mapping[str, Any]) -> str:
-    """Resolve placeholder tokens in output path using context values."""
+def parse_string(value: str, context: Mapping[str, Any]) -> str:
+    """Resolve placeholders using context values without modifying other text.
+
+    Missing keys and keys with a None value are returned without braces.
+    """
 
     def replace(match: Any) -> str:
         key = match.group(1)
@@ -38,5 +41,9 @@ def parse_output_file(output_file: str, context: Mapping[str, Any]) -> str:
             return str(context[key])
         return key
 
-    resolved_path = OUTPUT_FILE_PATTERN.sub(replace, output_file)
-    return sanitize_windows_output_filename(resolved_path)
+    return OUTPUT_FILE_PATTERN.sub(replace, value)
+
+
+def parse_output_file(output_file: str, context: Mapping[str, Any]) -> str:
+    """Resolve placeholders in an output path and sanitize its filename."""
+    return sanitize_windows_output_filename(parse_string(output_file, context))
